@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Propietarios{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Propietarios</h1>
+        <p>Administra los datos de los responsables de cada mascota.</p>
+    </div>
+    <a href="{{ url_for('nuevo_propietario') }}" class="btn btn-primary">+ Nuevo propietario</a>
+</div>
+
+<div class="card search-card">
+    <form method="GET" class="search-form">
+        <input type="text" name="q" placeholder="Buscar por nombre, apellido, cédula, teléfono o correo" value="{{ q }}">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a href="{{ url_for('propietarios') }}" class="btn btn-secondary">Limpiar</a>
+    </form>
+</div>
+
+<div class="card mt-20">
+    <div class="section-title">
+        <h2>Listado de propietarios</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table class="tabla-propietarios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Cédula</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Dirección</th>
+                    <th>Mascotas</th>
+                    <th class="col-acciones">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in propietarios %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.nombre }} {{ p.apellido }}</td>
+                    <td>{{ p.cedula or '-' }}</td>
+                    <td>{{ p.telefono or '-' }}</td>
+                    <td>{{ p.correo or '-' }}</td>
+                    <td>{{ p.direccion or '-' }}</td>
+                    <td>{{ p.mascotas|length }}</td>
+                    <td class="acciones-celda">
+                        <div class="acciones-botones">
+                            <a href="{{ url_for('detalle_propietario', id=p.id) }}" class="btn btn-primary">Ver ficha</a>
+                            <a href="{{ url_for('editar_propietario', id=p.id) }}" class="btn btn-warning">Editar</a>
+
+                            {% if current_user.rol == 'admin' %}
+                            <form action="{{ url_for('eliminar_propietario', id=p.id) }}" method="POST" class="inline-form">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('¿Deseas eliminar este propietario? También se eliminarán sus mascotas.')">Eliminar</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8">No se encontraron propietarios.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

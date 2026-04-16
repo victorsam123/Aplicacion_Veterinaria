@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Vacunas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Vacunas</h1>
+        <p>Administra el control de vacunación de las mascotas.</p>
+    </div>
+    <a href="{{ url_for('nueva_vacuna') }}" class="btn btn-primary">+ Nueva vacuna</a>
+</div>
+
+<div class="card search-card">
+    <form method="GET" class="search-form">
+        <input type="text" name="q" placeholder="Buscar por vacuna, estado, mascota o propietario" value="{{ q }}">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a href="{{ url_for('vacunas') }}" class="btn btn-secondary">Limpiar</a>
+    </form>
+</div>
+
+<div class="card mt-20">
+    <div class="section-title">
+        <h2>Listado de vacunas</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mascota</th>
+                    <th>Vacuna</th>
+                    <th>Dosis</th>
+                    <th>Aplicación</th>
+                    <th>Próxima dosis</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vacunas %}
+                <tr>
+                    <td>{{ v.id }}</td>
+                    <td>{{ v.mascota.nombre }}</td>
+                    <td>{{ v.nombre_vacuna }}</td>
+                    <td>{{ v.dosis or '-' }}</td>
+                    <td>{{ v.fecha_aplicacion.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ v.proxima_dosis.strftime('%d/%m/%Y') if v.proxima_dosis else '-' }}</td>
+                    <td>
+    <span class="estado-badge
+        {% if v.estado == 'Aplicada' %}estado-aplicada{% endif %}
+        {% if v.estado == 'Pendiente' %}estado-pendiente{% endif %}
+        {% if v.estado == 'Vencida' %}estado-vencida{% endif %}
+    ">
+        {{ v.estado }}
+    </span>
+</td>
+                    <td>
+                        <a href="{{ url_for('detalle_vacuna', id=v.id) }}" class="btn btn-primary">Ver</a>
+                        <a href="{{ url_for('editar_vacuna', id=v.id) }}" class="btn btn-warning">Editar</a>
+
+                        {% if current_user.rol == 'admin' %}
+                        <form action="{{ url_for('eliminar_vacuna', id=v.id) }}" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('¿Deseas eliminar esta vacuna?')">Eliminar</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8">No hay vacunas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

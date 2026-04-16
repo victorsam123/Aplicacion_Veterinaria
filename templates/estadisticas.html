@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Estadísticas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Estadísticas</h1>
+        <p>Resumen visual de mascotas y citas.</p>
+    </div>
+</div>
+
+<div class="cards-grid">
+    <div class="card">
+        <h2 class="detail-title">Mascotas por especie</h2>
+        <canvas id="graficoMascotas"></canvas>
+    </div>
+
+    <div class="card">
+        <h2 class="detail-title">Estado de citas</h2>
+        <canvas id="graficoCitas"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const graficoMascotas = new Chart(document.getElementById("graficoMascotas"), {
+    type: "pie",
+    data: {
+        labels: ["Perros", "Gatos"],
+        datasets: [{
+            data: [{{ perros }}, {{ gatos }}]
+        }]
+    }
+});
+
+const graficoCitas = new Chart(document.getElementById("graficoCitas"), {
+    type: "bar",
+    data: {
+        labels: ["Pendientes", "Realizadas", "Canceladas"],
+        datasets: [{
+            data: [{{ pendientes }}, {{ realizadas }}, {{ canceladas }}]
+        }]
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Centro de reportes</h1>
+    <p>Resumen general del sistema y accesos rápidos.</p>
+</div>
+
+<div class="cards-grid">
+    <div class="card stat-card">
+        <h3>Propietarios</h3>
+        <p>{{ total_propietarios }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Mascotas</h3>
+        <p>{{ total_mascotas }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Consultas</h3>
+        <p>{{ total_consultas }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Vacunas</h3>
+        <p>{{ total_vacunas }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Citas</h3>
+        <p>{{ total_citas }}</p>
+    </div>
+</div>
+
+<div class="card mt-20">
+    <h2>Exportar reportes</h2>
+    <div class="actions-wrap">
+        <a href="{{ url_for('pdf_mascota', id=1) }}" class="btn btn-primary">PDF Mascota</a>
+        <a href="{{ url_for('pdf_consulta', id=1) }}" class="btn btn-secondary">PDF Consulta</a>
+        <a href="{{ url_for('pdf_vacunas_general') }}" class="btn btn-warning">PDF Vacunas</a>
+        <a href="{{ url_for('pdf_citas_general') }}" class="btn btn-danger">PDF Agenda</a>
+    </div>
+</div>
+
+<div class="card mt-20">
+    <h2>Accesos rápidos</h2>
+    <div class="actions-wrap">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Dashboard</a>
+        <a href="{{ url_for('calendario_agenda') }}" class="btn btn-secondary">Calendario</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-column">
+    <div>
+        <h1>Panel principal</h1>
+        <p><p>Bienvenido al sistema de gestión veterinaria</p>, {{ current_user.nombre }}. Aquí tienes un resumen general del sistema.</p>
+    </div>
+</div>
+
+<div class="cards-grid">
+    <div class="card stat-card">
+        <h3>Total de propietarios</h3>
+        <p>{{ total_propietarios }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Total de mascotas</h3>
+        <p>{{ total_mascotas }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Perros registrados</h3>
+        <p>{{ total_perros }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Gatos registrados</h3>
+        <p>{{ total_gatos }}</p>
+    </div>
+</div>
+
+<div class="cards-grid mt-20">
+    <div class="card stat-card">
+        <h3>Vacunas vencidas</h3>
+        <p>{{ vacunas_vencidas }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Vacunas para hoy</h3>
+        <p>{{ vacunas_hoy }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Próximas 7 días</h3>
+        <p>{{ vacunas_proximas }}</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Citas para hoy</h3>
+        <p>{{ citas_hoy }}</p>
+    </div>
+</div>
+
+<div class="cards-grid mt-20">
+    <div class="card">
+        <div class="section-title">
+            <h2>Accesos rápidos</h2>
+        </div>
+
+        <div class="actions-wrap">
+            <a href="{{ url_for('nuevo_propietario') }}" class="btn btn-primary">+ Nuevo propietario</a>
+            <a href="{{ url_for('nueva_mascota') }}" class="btn btn-secondary">+ Nueva mascota</a>
+            <a href="{{ url_for('nueva_consulta') }}" class="btn btn-primary">+ Nueva consulta</a>
+            <a href="{{ url_for('nueva_vacuna') }}" class="btn btn-secondary">+ Nueva vacuna</a>
+            <a href="{{ url_for('nueva_cita') }}" class="btn btn-primary">+ Nueva cita</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="section-title">
+            <h2>Resumen rápido</h2>
+        </div>
+
+        <div class="detail-list">
+            <p><strong>Propietarios:</strong> {{ total_propietarios }}</p>
+            <p><strong>Mascotas:</strong> {{ total_mascotas }}</p>
+            <p><strong>Perros:</strong> {{ total_perros }}</p>
+            <p><strong>Gatos:</strong> {{ total_gatos }}</p>
+            <p><strong>Citas pendientes:</strong> {{ citas_pendientes }}</p>
+            <p><strong>Vacunas vencidas:</strong> {{ vacunas_vencidas }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-20">
+    <div class="section-title">
+        <h2>Mascotas registradas recientemente</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mascota</th>
+                    <th>Especie</th>
+                    <th>Raza</th>
+                    <th>Propietario</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in mascotas_recientes %}
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.nombre }}</td>
+                    <td>{{ m.especie }}</td>
+                    <td>{{ m.raza or '-' }}</td>
+                    <td>{{ m.propietario.nombre }} {{ m.propietario.apellido }}</td>
+                    <td>
+                        <a href="{{ url_for('detalle_mascota', id=m.id) }}" class="btn btn-primary">Ver ficha</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">Aún no hay mascotas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mt-20">
+    <div class="section-title">
+        <h2>Próximas citas</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Mascota</th>
+                    <th>Propietario</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in proximas_citas %}
+                <tr>
+                    <td>{{ c.id }}</td>
+                    <td>{{ c.fecha.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ c.hora.strftime('%H:%M') }}</td>
+                    <td>{{ c.mascota.nombre }}</td>
+                    <td>{{ c.propietario.nombre }} {{ c.propietario.apellido }}</td>
+                    <td>{{ c.estado }}</td>
+                    <td>
+                        <a href="{{ url_for('detalle_cita', id=c.id) }}" class="btn btn-secondary">Ver cita</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No hay citas próximas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Formulario cita{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{% if cita %}Editar cita{% else %}Nueva cita{% endif %}</h1>
+        <p>Registra o edita una cita para atención veterinaria.</p>
+    </div>
+</div>
+
+<div class="card form-card">
+    <form method="POST">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Mascota</label>
+                <select name="mascota_id" id="mascota_id" required>
+                    <option value="">Seleccione</option>
+                    {% for m in mascotas %}
+                    <option value="{{ m.id }}"
+                        {% if cita and cita.mascota_id == m.id %}
+                            selected
+                        {% elif mascota_preseleccionada is defined and mascota_preseleccionada == m.id %}
+                            selected
+                        {% endif %}>
+                        {{ m.nombre }} - {{ m.propietario.nombre }} {{ m.propietario.apellido }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Propietario</label>
+                <select name="propietario_id" id="propietario_id" required>
+                    <option value="">Seleccione</option>
+                    {% for p in propietarios %}
+                    <option value="{{ p.id }}">
+                        {{ p.nombre }} {{ p.apellido }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" name="fecha" required>
+            </div>
+
+            <div class="form-group">
+                <label>Hora</label>
+                <input type="time" name="hora" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Motivo</label>
+                <textarea name="motivo" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Estado</label>
+                <select name="estado">
+                    <option value="Pendiente" selected>Pendiente</option>
+                    <option value="Realizada">Realizada</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Observaciones</label>
+                <textarea name="observaciones" rows="4"></textarea>
+            </div>
+        </div>
+
+        <br>
+        <div class="actions-wrap">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{{ url_for('citas') }}" class="btn btn-secondary">Volver</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const mascotaSelect = document.getElementById("mascota_id");
+    const propietarioSelect = document.getElementById("propietario_id");
+    const mascotasData = {{ mascotas_json | tojson | safe }};
+
+    function actualizarPropietario() {
+        const mascotaId = Number(mascotaSelect.value);
+
+        if (!mascotaId) {
+            propietarioSelect.value = "";
+            return;
+        }
+
+        const mascota = mascotasData.find(function(item) {
+            return Number(item.id) === mascotaId;
+        });
+
+        if (mascota) {
+            propietarioSelect.value = String(mascota.propietario_id);
+        }
+    }
+
+    mascotaSelect.addEventListener("change", actualizarPropietario);
+    actualizarPropietario();
+});
+</script>
+{% endblock %}

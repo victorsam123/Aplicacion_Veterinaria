@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block login_content %}
+<div class="login-wrapper">
+    <div class="login-left">
+        <div class="login-brand">
+            <div class="brand-badge">🐾</div>
+            <h1>Veterinaria Online</h1>
+            <p>
+                Gestiona propietarios, mascotas y fichas clínicas
+                desde una plataforma moderna, clara y profesional.
+            </p>
+
+            <div class="login-features">
+                <div class="login-feature">
+                    <span>✔</span>
+                    <p>Registro de propietarios y mascotas</p>
+                </div>
+                <div class="login-feature">
+                    <span>✔</span>
+                    <p>Acceso rápido a fichas y datos importantes</p>
+                </div>
+                <div class="login-feature">
+                    <span>✔</span>
+                    <p>Base lista para consultas, vacunas y agenda</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-right">
+        <div class="card login-card">
+            <div class="login-card-header">
+                <h2>Bienvenido</h2>
+                <p>Ingresa tus credenciales para acceder al sistema</p>
+            </div>
+
+            <form method="POST" class="login-form">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" name="usuario" placeholder="Ingresa tu usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" placeholder="Ingresa tu contraseña" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary login-btn">Entrar al sistema</button>
+            </form>
+
+            <div class="login-footer">
+                <small>Plataforma de gestión veterinaria</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

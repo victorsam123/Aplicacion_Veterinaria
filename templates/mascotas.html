@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Mascotas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Mascotas</h1>
+        <p>Consulta, registra y administra las mascotas del sistema.</p>
+    </div>
+    <a href="{{ url_for('nueva_mascota') }}" class="btn btn-primary">+ Nueva mascota</a>
+</div>
+
+<div class="card search-card">
+    <form method="GET" class="search-form">
+        <input type="text" name="q" placeholder="Buscar por mascota, especie, raza, color o propietario" value="{{ q }}">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a href="{{ url_for('mascotas') }}" class="btn btn-secondary">Limpiar</a>
+    </form>
+</div>
+
+<div class="card mt-20">
+    <div class="section-title">
+        <h2>Listado de mascotas</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Especie</th>
+                    <th>Raza</th>
+                    <th>Sexo</th>
+                    <th>Propietario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in mascotas %}
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.nombre }}</td>
+                    <td>{{ m.especie }}</td>
+                    <td>{{ m.raza or '-' }}</td>
+                    <td>{{ m.sexo or '-' }}</td>
+                    <td>{{ m.propietario.nombre }} {{ m.propietario.apellido }}</td>
+                    <td>
+                        <a href="{{ url_for('detalle_mascota', id=m.id) }}" class="btn btn-primary">Ver ficha</a>
+                        <a href="{{ url_for('editar_mascota', id=m.id) }}" class="btn btn-warning">Editar</a>
+
+                        {% if current_user.rol == 'admin' %}
+                        <form action="{{ url_for('eliminar_mascota', id=m.id) }}" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('¿Deseas eliminar esta mascota?')">Eliminar</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No se encontraron mascotas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de vacuna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Detalle de vacuna</h1>
+        <p>Información de vacunación registrada en el sistema.</p>
+    </div>
+    <a href="{{ url_for('vacunas') }}" class="btn btn-secondary">Volver</a>
+</div>
+
+<div class="detail-grid">
+    <div class="card">
+        <h2 class="detail-title">Datos de la vacuna</h2>
+        <div class="detail-list">
+            <p><strong>ID:</strong> {{ vacuna.id }}</p>
+            <p><strong>Mascota:</strong> {{ vacuna.mascota.nombre }}</p>
+            <p><strong>Propietario:</strong> {{ vacuna.mascota.propietario.nombre }} {{ vacuna.mascota.propietario.apellido }}</p>
+            <p><strong>Vacuna:</strong> {{ vacuna.nombre_vacuna }}</p>
+            <p><strong>Dosis:</strong> {{ vacuna.dosis or '-' }}</p>
+            <p><strong>Fecha de aplicación:</strong> {{ vacuna.fecha_aplicacion.strftime('%d/%m/%Y') }}</p>
+            <p><strong>Próxima dosis:</strong> {{ vacuna.proxima_dosis.strftime('%d/%m/%Y') if vacuna.proxima_dosis else '-' }}</p>
+            <p><strong>Estado:</strong> {{ vacuna.estado }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="detail-title">Acciones rápidas</h2>
+        <div class="actions-wrap">
+            <a href="{{ url_for('editar_vacuna', id=vacuna.id) }}" class="btn btn-warning">Editar vacuna</a>
+            <a href="{{ url_for('detalle_mascota', id=vacuna.mascota.id) }}" class="btn btn-primary">Ver mascota</a>
+            <a href="{{ url_for('vacunas') }}" class="btn btn-secondary">Volver al listado</a>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-20">
+    <h2 class="detail-title">Observaciones</h2>
+    <div class="detail-list">
+        <p>{{ vacuna.observaciones or '-' }}</p>
+    </div>
+</div>
+{% endblock %}

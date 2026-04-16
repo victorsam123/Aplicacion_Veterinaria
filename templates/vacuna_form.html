@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Formulario vacuna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{% if vacuna %}Editar vacuna{% else %}Nueva vacuna{% endif %}</h1>
+        <p>Registra las vacunas aplicadas y próximas dosis.</p>
+    </div>
+</div>
+
+<div class="card form-card">
+    <form method="POST">
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label>Mascota</label>
+                <select name="mascota_id" required>
+                    <option value="">Seleccione</option>
+                    {% for m in mascotas %}
+                    <option value="{{ m.id }}"
+                        {% if vacuna and vacuna.mascota_id == m.id %}selected{% endif %}
+                        {% if not vacuna and mascota_preseleccionada == m.id %}selected{% endif %}>
+                        {{ m.nombre }} - {{ m.propietario.nombre }} {{ m.propietario.apellido }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre de la vacuna</label>
+                <input type="text" name="nombre_vacuna" value="{{ vacuna.nombre_vacuna if vacuna else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Dosis</label>
+                <input type="text" name="dosis" value="{{ vacuna.dosis if vacuna else '' }}" placeholder="Ej: 1ra dosis">
+            </div>
+
+            <div class="form-group">
+                <label>Fecha de aplicación</label>
+                <input type="date" name="fecha_aplicacion"
+                       value="{{ vacuna.fecha_aplicacion.strftime('%Y-%m-%d') if vacuna and vacuna.fecha_aplicacion else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Próxima dosis</label>
+                <input type="date" name="proxima_dosis"
+                       value="{{ vacuna.proxima_dosis.strftime('%Y-%m-%d') if vacuna and vacuna.proxima_dosis else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Estado</label>
+                <select name="estado">
+                    <option value="Aplicada" {% if not vacuna or vacuna.estado == 'Aplicada' %}selected{% endif %}>Aplicada</option>
+                    <option value="Pendiente" {% if vacuna and vacuna.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                    <option value="Vencida" {% if vacuna and vacuna.estado == 'Vencida' %}selected{% endif %}>Vencida</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Observaciones</label>
+                <textarea name="observaciones" rows="4">{{ vacuna.observaciones if vacuna else '' }}</textarea>
+            </div>
+        </div>
+
+        <br>
+        <div class="actions-wrap">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{{ url_for('vacunas') }}" class="btn btn-secondary">Volver</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

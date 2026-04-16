@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VetSys - Sistema Veterinario{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="{% if current_user.is_authenticated %}auth-body{% else %}guest-body{% endif %}">
+
+    {% if current_user.is_authenticated %}
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo">🐾</div>
+                    <div>
+                        <h2>VetSys</h2>
+                        <p class="sidebar-subtitle">Sistema Veterinario</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('propietarios') }}">Propietarios</a>
+                <a href="{{ url_for('mascotas') }}">Mascotas</a>
+                <a href="{{ url_for('consultas') }}">Consultas</a>
+                <a href="{{ url_for('vacunas') }}">Vacunas</a>
+                <a href="{{ url_for('citas') }}">Agenda</a>
+                <a href="{{ url_for('calendario_agenda') }}">Calendario</a>
+                <a href="{{ url_for('reportes') }}">Reportes</a>
+                <a href="{{ url_for('estadisticas') }}">Estadísticas</a>
+                <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-card">
+                    <span class="user-dot"></span>
+                    <div>
+                        <strong>{{ current_user.nombre }}</strong>
+                        <small>{{ current_user.rol|capitalize }}</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div>
+                    <h1 class="topbar-title">{% block page_title %}Panel de control{% endblock %}</h1>
+                    <p class="topbar-subtitle">Gestión clínica y administrativa de la veterinaria.</p>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% else %}
+    <div class="login-page">
+        <div class="login-page-inner">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block login_content %}{% endblock %}
+        </div>
+    </div>
+    {% endif %}
+
+</body>
+</html>

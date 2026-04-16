@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Agenda{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Agenda de citas</h1>
+        <p>Visualiza y administra las citas de la veterinaria.</p>
+    </div>
+    <a href="{{ url_for('nueva_cita') }}" class="btn btn-primary">+ Nueva cita</a>
+</div>
+
+<div class="card search-card">
+    <form method="GET" class="search-form">
+        <input type="text" name="q" placeholder="Buscar por mascota, propietario, motivo o estado" value="{{ q }}">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a href="{{ url_for('citas') }}" class="btn btn-secondary">Limpiar</a>
+    </form>
+</div>
+
+<div class="card mt-20">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Mascota</th>
+                    <th>Propietario</th>
+                    <th>Motivo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in citas %}
+                <tr>
+                    <td>{{ c.id }}</td>
+                    <td>{{ c.fecha.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ c.hora.strftime('%H:%M') }}</td>
+                    <td>{{ c.mascota.nombre }}</td>
+                    <td>{{ c.propietario.nombre }} {{ c.propietario.apellido }}</td>
+                    <td>{{ c.motivo[:50] }}{% if c.motivo|length > 50 %}...{% endif %}</td>
+                    <td>
+    <span class="estado-cita
+        {% if c.estado == 'Pendiente' %}estado-pendiente{% endif %}
+        {% if c.estado == 'Realizada' %}estado-realizada{% endif %}
+        {% if c.estado == 'Cancelada' %}estado-cancelada{% endif %}
+    ">
+        {{ c.estado }}
+    </span>
+</td>
+                    <td>
+                        <a href="{{ url_for('detalle_cita', id=c.id) }}" class="btn btn-primary">Ver</a>
+                        <a href="{{ url_for('editar_cita', id=c.id) }}" class="btn btn-warning">Editar</a>
+
+                        {% if current_user.rol == 'admin' %}
+                        <form action="{{ url_for('eliminar_cita', id=c.id) }}" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('¿Deseas eliminar esta cita?')">Eliminar</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8">No hay citas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

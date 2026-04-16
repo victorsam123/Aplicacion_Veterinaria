@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de cita{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Detalle de cita</h1>
+        <p>Información de la cita registrada en el sistema.</p>
+    </div>
+    <a href="{{ url_for('citas') }}" class="btn btn-secondary">Volver</a>
+</div>
+
+<div class="detail-grid">
+    <div class="card">
+        <h2 class="detail-title">Datos generales</h2>
+        <div class="detail-list">
+            <p><strong>ID:</strong> {{ cita.id }}</p>
+            <p><strong>Mascota:</strong> {{ cita.mascota.nombre }}</p>
+            <p><strong>Propietario:</strong> {{ cita.propietario.nombre }} {{ cita.propietario.apellido }}</p>
+            <p><strong>Fecha:</strong> {{ cita.fecha.strftime('%d/%m/%Y') }}</p>
+            <p><strong>Hora:</strong> {{ cita.hora.strftime('%H:%M') }}</p>
+            <p><strong>Estado:</strong> {{ cita.estado }}</p>
+        </div>
+    </div>
+
+    <div class="card mt-20">
+        <h2 class="detail-title">Motivo y observaciones</h2>
+        <div class="detail-list">
+            <p><strong>Motivo:</strong> {{ cita.motivo }}</p>
+            <p><strong>Observaciones:</strong> {{ cita.observaciones or '-' }}</p>
+        </div>
+    </div>
+
+    <div class="card mt-20">
+        <h2 class="detail-title">Acciones rápidas</h2>
+        <div class="actions-wrap">
+            <a href="{{ url_for('editar_cita', id=cita.id) }}" class="btn btn-warning">Editar cita</a>
+            <a href="{{ url_for('detalle_mascota', id=cita.mascota.id) }}" class="btn btn-primary">Ver mascota</a>
+            <a href="{{ url_for('citas') }}" class="btn btn-secondary">Volver al listado</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

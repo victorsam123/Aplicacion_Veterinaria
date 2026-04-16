@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Calendario de agenda{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Calendario de agenda</h1>
+        <p>Visualiza las citas en formato calendario.</p>
+    </div>
+
+    <div class="actions-wrap">
+        <a href="{{ url_for('nueva_cita') }}" class="btn btn-primary">+ Nueva cita</a>
+        <a href="{{ url_for('citas') }}" class="btn btn-secondary">Ver listado</a>
+    </div>
+</div>
+
+<div class="cards-grid">
+    <div class="card">
+        <h2 class="detail-title">Guía rápida</h2>
+        <div class="detail-list">
+            <p><strong>Naranja:</strong> cita pendiente</p>
+            <p><strong>Verde:</strong> cita realizada</p>
+            <p><strong>Rojo:</strong> cita cancelada</p>
+            <p>Haz clic sobre una cita para ver su detalle.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-20">
+    <div id="calendar"></div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const calendarEl = document.getElementById("calendar");
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: "dayGridMonth",
+        locale: "es",
+        height: "auto",
+        headerToolbar: {
+            left: "prev,next today",
+            center: "title",
+            right: "dayGridMonth,timeGridWeek,timeGridDay"
+        },
+        buttonText: {
+            today: "Hoy",
+            month: "Mes",
+            week: "Semana",
+            day: "Día"
+        },
+        events: "{{ url_for('api_citas') }}",
+        eventTimeFormat: {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        },
+        eventClick: function(info) {
+            if (info.event.url) {
+                info.jsEvent.preventDefault();
+                window.location.href = info.event.url;
+            }
+        }
+    });
+
+    calendar.render();
+});
+</script>
+{% endblock %}
